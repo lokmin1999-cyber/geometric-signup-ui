@@ -1,0 +1,80 @@
+:root{--bg:#2a00f7;--blue:#434ef2;--navy:#12006b;--label:#3432d6;--err:#c4143c}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg);font-family:Poppins,"Segoe UI",sans-serif;color:#222}
+.card{container-type:inline-size;position:relative;width:min(1259px,92vw,calc((100vh - 40px)*1.405));aspect-ratio:1259/896;background:#fff;border-radius:2.2vw;overflow:hidden;box-shadow:0 1vw 3vw 1vw #0d00584d;animation:rise .7s cubic-bezier(.2,.9,.3,1.2) both}
+.art{position:absolute;inset:0 auto 0 0;width:42.25%;height:100%;cursor:pointer}
+.tile{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.3,1.4,.5,1),filter .2s;animation:pop .5s both}
+.tile:hover{filter:brightness(1.18)}
+.panel{position:absolute;inset:0 0 0 42.25%}
+form{position:absolute;left:7.8cqw;top:17.3cqw;width:42.97cqw}
+h1{font-size:4.45cqw;line-height:1.25;color:var(--navy);margin-bottom:1.5cqw}
+.field{position:relative;width:40.8cqw;height:6.67cqw}
+label{font-size:1.4cqw;cursor:pointer}
+.field label{display:block;color:var(--label)}
+.field input{width:100%;border:0;border-bottom:1px solid #333;outline:0;background:none;font:inherit;font-size:1.48cqw;padding:.3cqw 0 .5cqw}
+input::placeholder{color:#222}
+input:focus::placeholder{color:#999}
+.field::after{content:"";position:absolute;left:0;right:0;bottom:1.55cqw;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.field:focus-within::after{transform:scaleX(1)}
+#peek{position:absolute;right:0;top:2.5cqw;border:0;background:none;color:var(--label);font:inherit;font-size:1.1cqw;cursor:pointer}
+small{display:block;color:var(--err);font-size:.95cqw;line-height:1.5}
+.agree{display:flex;flex-wrap:wrap;align-items:center;column-gap:.35cqw;height:3.6cqw;align-content:flex-start}
+.agree label,.link{font-size:1.15cqw}
+.agree label{margin-left:.75cqw}
+.agree small{width:100%}
+#agree{appearance:none;width:1.7cqw;height:1.7cqw;background:var(--blue);cursor:pointer;display:grid;place-items:center;transition:.2s}
+#agree::after{content:"";width:.45cqw;height:.9cqw;border:solid #fff;border-width:0 .2cqw .2cqw 0;transform:rotate(45deg) scale(0);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+#agree:checked{background:var(--navy)}
+#agree:checked::after{transform:rotate(45deg) scale(1)}
+.link,.member{border:0;background:none;font-family:inherit;cursor:pointer;color:var(--navy)}
+.link:hover{text-decoration:underline}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:.8cqw}
+.member{font-size:1.15cqw;color:#222;border-bottom:1px solid #333;padding-bottom:.4cqw;transition:color .2s,border-color .2s}
+.member:hover{color:var(--blue);border-color:var(--blue)}
+.submit{position:relative;overflow:hidden;width:10.6cqw;height:5.6cqw;border:0;border-radius:9cqw;background:var(--navy);color:#fff;font:700 1.35cqw Poppins,"Segoe UI",sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.submit:hover{background:var(--blue);transform:translateY(-3px);box-shadow:0 8px 20px #434ef266}
+.submit:active{transform:scale(.95)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.field input:focus-visible{outline:0}
+.ripple{position:absolute;border-radius:50%;background:#fff6;transform:scale(0);animation:ripple .6s forwards;pointer-events:none}
+.loading span{visibility:hidden}
+.loading::after{content:"";position:absolute;inset:0;margin:auto;width:2cqw;height:2cqw;border:.25cqw solid #fff5;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.shake{animation:shake .4s}
+.success{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqw;text-align:center;background:#fff;font-size:1.3cqw;animation:rise .5s both}
+.success h2{color:var(--navy);font-size:2.6cqw;padding:0 3cqw}
+.success svg{width:9cqw;fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:160;animation:draw 1s forwards}
+dialog{margin:auto;border:0;border-radius:18px;padding:30px;width:min(420px,90vw);text-align:center}
+dialog::backdrop{background:#12006bb3}
+dialog h2{color:var(--navy)}
+dialog p{margin:14px 0 20px}
+dialog .submit{width:140px;height:48px;font-size:14px}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.97)}}
+@keyframes pop{from{opacity:0;transform:scale(0) rotate(-90deg)}}
+@keyframes ripple{to{transform:scale(2.5);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes draw{from{stroke-dashoffset:160}to{stroke-dashoffset:0}}
+@media(max-width:700px){
+ .card{width:100%;max-width:460px;aspect-ratio:auto;border-radius:18px;container-type:normal}
+ .art{position:static;display:block;width:100%;height:190px}
+ .panel{position:relative;inset:auto;min-height:520px}
+ form{position:static;width:auto;padding:24px}
+ h1{font-size:38px;margin-bottom:12px}
+ .field{width:100%;height:80px}
+ label{font-size:14px}
+ .field input{font-size:16px;padding:4px 0 6px}
+ .field::after{bottom:17px}
+ #peek{top:28px;font-size:13px}
+ small{font-size:12px}
+ .agree{height:auto;min-height:48px}
+ .agree label,.link,.member{font-size:13px}
+ #agree{width:20px;height:20px}
+ #agree::after{width:5px;height:10px;border-width:0 2px 2px 0}
+ .actions{margin-top:16px;gap:12px}
+ .submit{width:120px;height:56px;font-size:14px;border-radius:40px}
+ .loading::after{width:22px;height:22px;border-width:3px}
+ .success{font-size:14px;gap:16px;padding:20px}
+ .success h2{font-size:26px}.success svg{width:90px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
